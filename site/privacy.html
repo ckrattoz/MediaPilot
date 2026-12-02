@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · MediaPilot</title>
+<meta name="description" content="MediaPilot collects no personal data and opens no network connection. This policy explains what the app stores on your computer and why.">
+<meta name="theme-color" content="#f2f1ee">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/mark-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="policy.css">
+<script>
+  /*
+    The theme is applied before the first paint, so the page never shows the
+    wrong one while it loads. The default follows the theme of the system.
+  */
+  (function () {
+    var choice = 'auto';
+    try {
+      var stored = window.localStorage.getItem('mediapilot-theme');
+      if (stored === 'auto' || stored === 'light' || stored === 'dark') { choice = stored; }
+    } catch (error) {
+      choice = 'auto';
+    }
+    var dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var root = document.documentElement;
+    root.setAttribute('data-theme', choice === 'auto' ? (dark ? 'dark' : 'light') : choice);
+    root.setAttribute('data-theme-choice', choice);
+  })();
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/mark-256.png" alt="MediaPilot mark">
+      <span>MediaPilot</span>
+    </a>
+    <div class="head-right">
+      <a href="index.html">Go to the page</a>
+      <button class="theme-switch" type="button" id="theme-switch" aria-label="Change the theme" aria-haspopup="true" aria-expanded="false" title="Theme: system" data-title-prefix="Theme: " data-title-action="Change the theme">
+        <svg class="icon-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" stroke="none"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <div class="theme-menu" id="theme-menu" role="menu" hidden>
+        <button class="theme-menu-item" type="button" role="menuitemradio" aria-checked="true" data-theme-choice="auto" data-label="System" data-label-dark="System (dark)" data-label-light="System (light)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" stroke="none"/></svg>
+          <span>System</span>
+          <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </button>
+        <button class="theme-menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme-choice="light" data-label="Light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <span>Light</span>
+          <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </button>
+        <button class="theme-menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme-choice="dark" data-label="Dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <span>Dark</span>
+          <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot"></span> Legal document</p>
+    <h1>Privacy policy</h1>
+    <p class="lede">
+      MediaPilot collects no personal data and opens no network connection.
+      This policy explains what the app does with the information on your
+      computer, and why there is nothing to send to any server.
+    </p>
+
+    <div class="note">
+      <p>
+        <strong>In one line:</strong> nothing you do with MediaPilot leaves your
+        computer, because the app has no way to send it.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>What MediaPilot does</h2>
+      <ul>
+        <li>It listens for the global key combinations that you configure.</li>
+        <li>It reads the media session of the system to show the track title in the volume notification.</li>
+        <li>It raises or lowers the volume of the default output device.</li>
+        <li>It lives in the notification area of the system.</li>
+      </ul>
+      <p>All of it happens on your computer, with the permissions of your user.</p>
+    </div>
+
+    <div class="card">
+      <h2>What it stores on your computer</h2>
+      <ul>
+        <li><code>%LOCALAPPDATA%\MediaPilot\settings.json</code>: your preferences, the hotkeys, the theme, the notifications and the start with Windows setting.</li>
+        <li><code>%LOCALAPPDATA%\MediaPilot\logs\</code>: the diagnostic logs, and they are only written if you turn them on.</li>
+        <li>An entry in the <code>Run</code> key of your user, and only if you turn on the automatic start.</li>
+      </ul>
+      <p>None of it is sent anywhere, and uninstalling the app takes the settings and the logs with it.</p>
+    </div>
+
+    <div class="card">
+      <h2>Network</h2>
+      <p>
+        The app opens no network connection. There is no telemetry, no
+        analytics, no advertising, no automatic update and nothing is
+        downloaded.
+      </p>
+      <p>
+        That is not a promise: the code of the product contains no call to the
+        internet at all, and the whole of it is in the repository for you to
+        check.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Third parties</h2>
+      <p>
+        None. MediaPilot uses no third party service, shares nothing with
+        anyone and works with no advertiser and no advertising network.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>The Microsoft Store</h2>
+      <p>
+        If you install MediaPilot from the Microsoft Store, the Store records
+        the installs and the use of the listing on its own, as it does with
+        any application. That information belongs to Microsoft, and neither the
+        app nor its author receives or controls it.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Children</h2>
+      <p>
+        MediaPilot is a utility for the operating system and it is not aimed at
+        children. Since it collects no data from anyone, there is no data from
+        children to collect either.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Changes to this policy</h2>
+      <p>
+        It may change with a new version of the app. The history of every change
+        is in the repository, next to the changelog of the product.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Contact</h2>
+      <p>
+        For any question about this policy or about the handling of your data,
+        the most direct route is the issue tracker of the project.
+      </p>
+      <p><a href="https://github.com/ckrattoz/MediaPilot/issues" rel="noopener">Issues on GitHub</a></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>MediaPilot 0.6.3 · © 2026 Antonio Nuñez</span>
+    <span>
+      <a href="index.html">Home</a> ·
+      <a href="privacidad.html">Español</a>
+    </span>
+  </div>
+</footer>
+
+<script src="policy.js"></script>
+
+</body>
+</html>
