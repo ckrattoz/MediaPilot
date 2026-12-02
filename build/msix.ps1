@@ -175,7 +175,12 @@ Copy-Item -Path (Join-Path $packagingDirectory 'Assets') -Destination $stagingDi
 $makeAppx = Find-SdkTool -Name 'MakeAppx.exe'
 $signTool = Find-SdkTool -Name 'signtool.exe'
 
-$package = Join-Path $packageDirectory "MediaPilot-$version-$Runtime.msix"
+# The package that goes to the Store is built without a signature and the one
+# of the test in the machine of the developer is signed, so the two need
+# different names. The Store rejects a package that carries a signature that
+# is not its own.
+$name = if ($CertificateThumbprint) { "MediaPilot-$version-$Runtime-signed" } else { "MediaPilot-$version-$Runtime" }
+$package = Join-Path $packageDirectory "$name.msix"
 
 Write-Host ''
 Write-Host '==> Building the package' -ForegroundColor Cyan

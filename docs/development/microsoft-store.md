@@ -67,6 +67,14 @@ with a certificate of the machine:
 ./build/msix.ps1 -CertificateThumbprint 0123456789ABCDEF
 ```
 
+The two packages have different names, because the Store rejects a package
+that carries a signature that is not its own:
+
+| Package | Name | Where it goes |
+| --- | --- | --- |
+| Without a signature | `MediaPilot-<version>-win-x64.msix` | The submission to the Store |
+| Signed | `MediaPilot-<version>-win-x64-signed.msix` | The test in the machine of the developer |
+
 ### Two traps of Windows PowerShell
 
 - The manifest is read as **UTF-8** on purpose. PowerShell reads a file
@@ -192,10 +200,11 @@ code: the product has no call to the network at all.
 
 ## The submission
 
-The package that goes to the Store is built without a signature and uploaded
-as a `.msixupload`, which is the package with the assets of the listing
-inside. The Store signs it with a certificate of Microsoft during the
-certification, so the visitor never sees the warning of Windows.
+The package that goes to the Store is the one that is built without a
+signature, and it is uploaded as it is: the Store signs it with a certificate
+of Microsoft during the certification, so the visitor never sees the warning of
+Windows. The assets of the listing are uploaded in the portal, beside the
+package.
 
 The certification takes up to three business days. The declaration of the
 `runFullTrust` capability needs a reason, and the reason is written in the
