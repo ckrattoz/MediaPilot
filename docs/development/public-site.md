@@ -169,5 +169,13 @@ The installer is not signed with a certificate of purchase, so SmartScreen
 marks it in the first execution. The page says so, and explains how to go
 ahead, instead of leaving the visitor in front of an unexplained warning.
 
-Signing the installer is the pending step to remove that warning. When it
-happens, the notice of the page has to go with it.
+Signing the installer is not on the table: a certificate of a certification
+authority costs money, and the project does not pay for one. The package of
+the Microsoft Store is signed by Microsoft, and the visitor of the Store never
+sees the warning.
+
+Signing would remove the warning of the unknown publisher, but it would not
+remove the banner of SmartScreen on the first execution: that one depends on
+the reputation of the certificate, and it can take weeks to build up. The
+notice of the page has to go with the signature, and the signature is not a
+promise that the warning disappears for every visitor.
