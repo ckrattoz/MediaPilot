@@ -161,6 +161,25 @@ The application speaks the two languages, so the two listings follow the same
 order. Each one has its own set of texts, and the icon of the listing is
 shared.
 
+The images of the listing are in the same folder:
+
+| File | What it shows | Size |
+| --- | --- | --- |
+| `icon-512.png` | The icon of the listing | 512x512 |
+| `screenshot-01-settings-light.png` | The settings window and the notice of the volume | 1280x720 |
+| `screenshot-02-settings-dark.png` | The same, with the dark theme | 1280x720 |
+| `screenshot-03-about-light.png` | The about window and the notice of the first run | 1280x720 |
+| `screenshot-04-about-dark.png` | The same, with the dark theme | 1280x720 |
+
+The Store asks for the images of the listing at 1280x720 or at 1920x1080, and
+the first one is the one that the tile of the application shows.
+
+The images are composed with the palette of the public page, over the windows
+that the application renders. The renders come from the harness of the
+captures, which draws the windows of the product off screen, and the
+composition is a page of HTML that Chrome photographs at the size that the
+Store asks for.
+
 The privacy policy is part of the public site, in the two languages:
 
 | Language | Address |
