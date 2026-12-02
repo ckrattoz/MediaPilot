@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The manifest of the MSIX package of MediaPilot.
+
+  It is written by hand and not by a packaging project, for the same reason
+  the installer is a WiX project outside the solution: the package needs the
+  published output to exist before it can be built, so it is built by
+  "build/msix.ps1" and not by "dotnet build".
+
+  The values that the Microsoft Store owns are written here once:
+
+  - **Identity/@Name** has to be the package identity name that Partner
+    Center reserved, and **Identity/@Publisher** has to be the publisher that
+    Partner Center assigned to the account. The Store refuses a submission
+    whose manifest does not match both.
+  - **Properties/@PublisherDisplayName** is the name that the visitor reads in
+    the listing of the Store. It is free, and it is the name of the person
+    behind the product.
+
+  The version is the only value that changes with every release, so it is the
+  only one that the build replaces: the token below is substituted with the
+  four parts of the version, and the last one is always a zero because the
+  Store reserves it for itself.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  IgnorableNamespaces="uap rescap desktop">
+
+  <Identity
+    Name="MediaPilot"
+    Publisher="CN=Antonio Nuñez, O=Antonio Nuñez, C=MX"
+    Version="$(PackageVersion)" />
+
+  <Properties>
+    <DisplayName>MediaPilot</DisplayName>
+    <PublisherDisplayName>Antonio Nuñez</PublisherDisplayName>
+    <Description>Atajos multimedia globales para Windows 11.</Description>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily
+      Name="Windows.Desktop"
+      MinVersion="10.0.19041.0"
+      MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <!--
+    The application speaks Spanish and English, and the two languages of the
+    listing of the Store follow the same order.
+  -->
+  <Resources>
+    <Resource Language="es-mx" />
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Applications>
+    <Application
+      Id="MediaPilot"
+      Executable="MediaPilot.App.exe"
+      EntryPoint="Windows.FullTrustApplication">
+
+      <uap:VisualElements
+        DisplayName="MediaPilot"
+        Description="Atajos multimedia globales para Windows 11."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile
+          Wide310x150Logo="Assets\Wide310x150Logo.png"
+          Square310x310Logo="Assets\Square310x310Logo.png"
+          Square71x71Logo="Assets\Square71x71Logo.png" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+      </uap:VisualElements>
+
+      <Extensions>
+        <!--
+          The entry that starts MediaPilot with Windows. The application asks
+          the system to enable it when the user turns the setting on, and the
+          visitor can also manage it in the settings of Windows.
+
+          The task starts disabled because the setting of the application
+          starts disabled too: nobody gets a program in the startup of the
+          machine without having asked for it.
+        -->
+        <desktop:Extension
+          Category="windows.startupTask"
+          Executable="MediaPilot.App.exe"
+          EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask
+            TaskId="MediaPilotStartup"
+            Enabled="false"
+            DisplayName="MediaPilot" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <!--
+      MediaPilot is a desktop program: it registers global hotkeys, reads the
+      media session of the system and shows a notification icon. It needs the
+      full trust to do it, and the Store asks for a reason when the submission
+      declares this capability.
+    -->
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+
+</Package>
