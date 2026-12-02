@@ -11,9 +11,9 @@ Los textos de esta ficha fueron aprobados por el autor el 2 de diciembre de
 | Campo | Valor |
 | --- | --- |
 | Nombre de la aplicación | `MediaPilot` |
-| Nombre de la identidad del paquete | `MediaPilot` |
-| Publicador (`Identity/@Publisher` del manifiesto) | **PENDIENTE**: el valor exacto que muestra Partner Center en la página de la identidad de la aplicación |
-| Nombre del publicador | `Antonio Nuñez` |
+| Nombre de la identidad del paquete | `CKRATTOZ.MediaPilot` |
+| Publicador (`Identity/@Publisher` del manifiesto) | `CN=97D58431-B88A-4655-B671-3B17D62D59B1` |
+| Nombre del publicador | `CKRATTOZ` |
 | Categoría | Utilidades |
 | Clasificación por edad | 3+ |
 | Precio | Gratis |

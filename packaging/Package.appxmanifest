@@ -7,15 +7,17 @@
   published output to exist before it can be built, so it is built by
   "build/msix.ps1" and not by "dotnet build".
 
-  The values that the Microsoft Store owns are written here once:
+  The values that the Microsoft Store owns are written here once, and they are
+  the ones that the page of the identity of the application shows in Partner
+  Center:
 
-  - **Identity/@Name** has to be the package identity name that Partner
-    Center reserved, and **Identity/@Publisher** has to be the publisher that
-    Partner Center assigned to the account. The Store refuses a submission
-    whose manifest does not match both.
-  - **Properties/@PublisherDisplayName** is the name that the visitor reads in
-    the listing of the Store. It is free, and it is the name of the person
-    behind the product.
+  - **Identity/@Name** is `CKRATTOZ.MediaPilot`, the package identity name
+    that Partner Center reserved.
+  - **Identity/@Publisher** is `CN=97D58431-B88A-4655-B671-3B17D62D59B1`, the
+    publisher that Partner Center assigned to the account. The Store refuses a
+    submission whose manifest does not match it.
+  - **Properties/@PublisherDisplayName** is `CKRATTOZ`, the name that the
+    visitor reads in the listing of the Store.
 
   The version is the only value that changes with every release, so it is the
   only one that the build replaces: the token below is substituted with the
@@ -30,13 +32,13 @@
   IgnorableNamespaces="uap rescap desktop">
 
   <Identity
-    Name="MediaPilot"
-    Publisher="CN=Antonio Nuñez, O=Antonio Nuñez, C=MX"
+    Name="CKRATTOZ.MediaPilot"
+    Publisher="CN=97D58431-B88A-4655-B671-3B17D62D59B1"
     Version="$(PackageVersion)" />
 
   <Properties>
     <DisplayName>MediaPilot</DisplayName>
-    <PublisherDisplayName>Antonio Nuñez</PublisherDisplayName>
+    <PublisherDisplayName>CKRATTOZ</PublisherDisplayName>
     <Description>Atajos multimedia globales para Windows 11.</Description>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>

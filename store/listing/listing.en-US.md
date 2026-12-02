@@ -10,9 +10,9 @@ The texts of this listing were approved by the author on December 2, 2026.
 | Field | Value |
 | --- | --- |
 | Application name | `MediaPilot` |
-| Package identity name | `MediaPilot` |
-| Publisher (`Identity/@Publisher` of the manifest) | **PENDING**: the exact value that Partner Center shows on the identity page of the application |
-| Publisher display name | `Antonio Nuñez` |
+| Package identity name | `CKRATTOZ.MediaPilot` |
+| Publisher (`Identity/@Publisher` of the manifest) | `CN=97D58431-B88A-4655-B671-3B17D62D59B1` |
+| Publisher display name | `CKRATTOZ` |
 | Category | Utilities |
 | Age rating | 3+ |
 | Price | Free |

@@ -21,9 +21,9 @@ the manifest of the package:
 
 | Value | Where | Notes |
 | --- | --- | --- |
-| Package identity name | `Identity/@Name` | The name that was reserved in Partner Center |
-| Publisher | `Identity/@Publisher` | The value that Partner Center assigned. The Store refuses a submission whose manifest does not match it |
-| Publisher display name | `Properties/@PublisherDisplayName` | The name that the visitor reads. It is free |
+| Package identity name | `Identity/@Name` | `CKRATTOZ.MediaPilot`, the name that was reserved in Partner Center |
+| Publisher | `Identity/@Publisher` | `CN=97D58431-B88A-4655-B671-3B17D62D59B1`, the value that Partner Center assigned. The Store refuses a submission whose manifest does not match it |
+| Publisher display name | `Properties/@PublisherDisplayName` | `CKRATTOZ`, the name that the visitor reads |
 
 The publisher is also the subject of the certificate that signs the package
 when it is signed outside the Store, so the two have to be the same string.
@@ -78,7 +78,7 @@ that carries a signature that is not its own:
 ### Two traps of Windows PowerShell
 
 - The manifest is read as **UTF-8** on purpose. PowerShell reads a file
-  without a mark of byte order as ANSI, and the publisher has an accent in it:
+  without a mark of byte order as ANSI, and the publisher can hold an accent:
   read the wrong way, the publisher stops matching the certificate and the
   signature fails without saying why. The script also compares the publisher of
   the manifest with the subject of the certificate before it signs, so the
@@ -94,8 +94,13 @@ of the **machine**, so the root of the certificate has to be trusted there,
 and that needs a PowerShell with administrator rights:
 
 ```powershell
-certutil -addstore Root "%TEMP%\mp-dev.cer"
+certutil -addstore Root "%TEMP%\mp-dev-store.cer"
 ```
+
+The certificate of the development is made for the publisher of the package,
+because the subject of the certificate and the publisher of the manifest have
+to be the same string. It is exported to `%TEMP%\mp-dev-store.cer`, and that
+file is what the command trusts.
 
 ## The assets of the package
 
