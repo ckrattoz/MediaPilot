@@ -96,6 +96,47 @@ internal static class IconRenderer
     }
 
     /// <summary>
+    /// Renders the mark centered on a rectangle that is not square.
+    /// </summary>
+    /// <remarks>
+    /// The assets of the Microsoft Store ask for logos of a wide shape, such as
+    /// the 310x150 one. The mark itself is square, so it is drawn at the
+    /// height that is left after the margin and centered in the rectangle.
+    /// </remarks>
+    /// <param name="palette">The color scheme of the mark.</param>
+    /// <param name="width">The width of the result, in pixels.</param>
+    /// <param name="height">The height of the result, in pixels.</param>
+    /// <param name="margin">The space that surrounds the mark, in pixels.</param>
+    /// <returns>The rendered image, frozen and ready to be encoded.</returns>
+    public static BitmapSource RenderCentered(BrandPalette palette, int width, int height, int margin)
+    {
+        var side = Math.Min(width, height) - (margin * 2);
+
+        if (side <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(margin), "The margin leaves no room for the mark.");
+        }
+
+        var mark = Render(palette, side);
+
+        var visual = new DrawingVisual();
+        using (var context = visual.RenderOpen())
+        {
+            context.DrawImage(mark, new Rect(
+                (width - side) / 2,
+                (height - side) / 2,
+                side,
+                side));
+        }
+
+        var target = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
+        target.Render(visual);
+        target.Freeze();
+
+        return target;
+    }
+
+    /// <summary>
     /// Encodes a rendered icon as a PNG.
     /// </summary>
     /// <param name="icon">The rendered icon.</param>

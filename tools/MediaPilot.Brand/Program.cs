@@ -13,8 +13,11 @@ internal static class Program
     /// </summary>
     /// <param name="args">
     /// The first argument is the command: <c>sheet</c> writes the review
-    /// sheets, <c>assets</c> writes the icon files, <c>installer</c> writes the
-    /// images of the wizard. The second argument is the output directory.
+    /// sheets, <c>shapes</c> writes the sheet of the candidate geometries,
+    /// <c>assets</c> writes the icon files, <c>installer</c> writes the images
+    /// of the wizard and <c>store</c> writes the assets of the Microsoft Store.
+    /// The second argument is the output directory, except for <c>assets</c> and
+    /// <c>store</c>, which take the root of the repository.
     /// </param>
     /// <returns>The exit code of the process.</returns>
     [STAThread]
@@ -22,7 +25,7 @@ internal static class Program
     {
         if (args.Length < 2)
         {
-            Console.Error.WriteLine("Usage: MediaPilot.Brand <sheet|shapes|assets|installer> <output-directory>");
+            Console.Error.WriteLine("Usage: MediaPilot.Brand <sheet|shapes|assets|installer|store> <output-directory>");
             return 1;
         }
 
@@ -47,6 +50,10 @@ internal static class Program
 
             case "installer":
                 WriteInstallerArtwork(outputDirectory);
+                return 0;
+
+            case "store":
+                WriteStoreAssets(outputDirectory);
                 return 0;
 
             default:
@@ -132,6 +139,54 @@ internal static class Program
 
         Console.WriteLine($"Tray icons: {appIcons}");
         Console.WriteLine($"Brand resources: {uiBrand}");
+    }
+
+    /// <summary>
+    /// Writes the assets that the Microsoft Store asks for.
+    /// </summary>
+    /// <remarks>
+    /// The package carries a set of logos that its manifest declares, and the
+    /// listing of the Store carries an icon of its own. Both come from the
+    /// same master of the mark, so they never drift apart.
+    /// </remarks>
+    /// <param name="repositoryRoot">The root of the repository.</param>
+    private static void WriteStoreAssets(string repositoryRoot)
+    {
+        var packageAssets = Path.Combine(repositoryRoot, "packaging", "Assets");
+        var listingAssets = Path.Combine(repositoryRoot, "store", "listing");
+
+        Directory.CreateDirectory(packageAssets);
+        Directory.CreateDirectory(listingAssets);
+
+        // The logos of the package. The manifest declares them by name and the
+        // name carries the size, so the two never have to be kept in sync by
+        // hand.
+        var logos = new (string Name, int Width, int Height, int Margin)[]
+        {
+            ("Square44x44Logo.png", 44, 44, 0),
+            ("Square71x71Logo.png", 71, 71, 0),
+            ("Square150x150Logo.png", 150, 150, 0),
+            ("Square310x310Logo.png", 310, 310, 0),
+            ("StoreLogo.png", 50, 50, 0),
+            ("Wide310x150Logo.png", 310, 150, 15),
+            ("SplashScreen.png", 620, 300, 30)
+        };
+
+        foreach (var logo in logos)
+        {
+            var image = logo.Width == logo.Height
+                ? IconRenderer.Render(BrandPalette.Active, logo.Width)
+                : IconRenderer.RenderCentered(BrandPalette.Active, logo.Width, logo.Height, logo.Margin);
+
+            File.WriteAllBytes(Path.Combine(packageAssets, logo.Name), IconRenderer.EncodePng(image));
+        }
+
+        // The icon of the listing of the Store is a square of 512 pixels.
+        var icon = IconRenderer.Render(BrandPalette.Active, 512);
+        File.WriteAllBytes(Path.Combine(listingAssets, "icon-512.png"), IconRenderer.EncodePng(icon));
+
+        Console.WriteLine($"Package assets: {packageAssets}");
+        Console.WriteLine($"Listing assets: {listingAssets}");
     }
 
     /// <summary>
