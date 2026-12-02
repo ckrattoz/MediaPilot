@@ -118,10 +118,11 @@ other files that the master of the mark writes.
 ## What MSIX changes in the program
 
 A package gives the application an identity, and that identity comes with a
-container. Windows copies the writes of the file system and of the registry to
-a private place of the package, and it removes them when the package is
-uninstalled. Two behaviors of the product have to be looked at with it. The
-decision is written in
+container. Windows copies the writes of the registry to a private hive of the
+package, and it removes them when the package is uninstalled. The writes to
+the file system pass through, so the application chooses the folder of its
+data on purpose. Two behaviors of the product have to be looked at with it.
+The decision is written in
 [ADR 0020](../../docs/architecture/adr/0020-msix-package-and-the-package-identity.md).
 
 ### The automatic start
@@ -144,11 +145,10 @@ on and off in the settings of Windows at any moment, the setting of the
 application follows the system instead of fighting it: when the two disagree
 at the start, the state of the system is the one that is stored.
 
-The program asks the system for the identity of the package with
-`GetCurrentPackageFullName`, through `PackageContext`, and
-`StartupServiceFactory` builds the service that fits the situation: the
-startup task of the package when the program has an identity, and the `Run`
-key of the user otherwise.
+The program asks the identity of the package to the API of the package
+itself, `Windows.ApplicationModel.Package.Current`, and `StartupServiceFactory`
+builds the service that fits the situation: the startup task of the package
+when the program has an identity, and the `Run` key of the user otherwise.
 
 ### The folder of the settings
 

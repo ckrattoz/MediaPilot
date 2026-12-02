@@ -225,15 +225,19 @@ use it too, otherwise the restore fails with NU1201.
   writes the same text: if one of the two changes, the other one has to
   change with it. See
   [ADR 0017](docs/architecture/adr/0017-startup-entry-ownership.md).
-- **The program asks the system for the identity of the package.** A program that
-  runs with a package identity does not write in the real file system and does
-  not write in the real registry: Windows copies the writes to a private place
-  of the package. The automatic start uses the startup task of the package and
-  not the `Run` key of the user, and the data of the program lives in the
-  private folder of the package. `PackageContext` answers whether the process
-  has an identity, and `StartupServiceFactory` builds the service that fits
-  it. The user is always in control: the state of the system wins over the
-  setting of the application. See
+- **The program asks the identity of the package to the API of the package.** A
+  program that runs with a package identity does not write in the real registry:
+  Windows copies the writes under `HKEY_CURRENT_USER` to a private hive of the
+  package. The automatic start uses the startup task of the package and not the
+  `Run` key of the user, and the data of the program lives in the private folder
+  of the package, which the program chooses on purpose because the writes to the
+  file system pass through. `PackageContext` answers whether the process has an
+  identity, and `StartupServiceFactory` builds the service that fits it. The
+  user is always in control: the state of the system wins over the setting of
+  the application. The function of the system that returns the name of the
+  package (`GetCurrentPackageFullName`) cannot be used: it answers with
+  `ERROR_INSUFFICIENT_BUFFER` inside a package of a desktop program of full
+  trust. See
   [ADR 0020](docs/architecture/adr/0020-msix-package-and-the-package-identity.md).
 - **The master of the mark is code, and the files it writes are
   versioned.** The geometry and the palette live in `tools/MediaPilot.Brand`,

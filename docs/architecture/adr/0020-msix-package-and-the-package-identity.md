@@ -15,11 +15,13 @@ an MSIX package, and the release of the repository, which installs an MSI.
 Both carry the same program, and the program has to work in both.
 
 A package gives the program an identity, and that identity comes with a
-container. Windows does not trust a packaged program with the real file system
-and with the real registry: it copies the writes to a private place of the
-package, and it removes them when the package is uninstalled.
+container. Windows does not trust a packaged program with the real registry:
+it copies the writes under `HKEY_CURRENT_USER` to a private hive of the
+package, and it removes them when the package is uninstalled. The writes to
+the file system pass through, so the program has to choose the folder of its
+data on purpose.
 
-Two behaviors of the product depend on it:
+Two behaviors of the product depend on the identity:
 
 - **The entry of the automatic start.** The installer writes the value
   `MediaPilot` of the `Run` key of the user. Inside a package, the write is
@@ -27,14 +29,14 @@ Two behaviors of the product depend on it:
   there: the program would write the key, report that it did, and never start
   with Windows.
 - **The folder of the settings.** `AppPaths.Root` is
-  `%LOCALAPPDATA%\MediaPilot`. Inside a package, the writes to that folder are
-  copied to the private folder of the package, and the reads fall back to the
-  real folder when the private one does not have the file yet. The data of the
-  package and the data of the installer would end up sharing a file.
+  `%LOCALAPPDATA%\MediaPilot`. A package that runs with an identity would
+  write in the same folder as the installer, and the data of one channel
+  would change the data of the other. The program uses the private folder of
+  the package instead.
 
-The program has to tell the two situations apart. The API of Windows for it is
-`GetCurrentPackageFullName`, which answers with the name of the package of the
-process, or with a failure when the process has no identity.
+The program has to tell the two situations apart, and the API of Windows for
+it is the one of the package itself:
+`Windows.ApplicationModel.Package.Current`.
 
 ## Considered alternatives
 
@@ -52,8 +54,7 @@ startup task and the private folder of the package when it has one.**
 
 ### The detection
 
-`PackageContext` reads the name of the package with `GetCurrentPackageFullName`
-and keeps three things:
+`PackageContext` asks the API of the package and keeps three things:
 
 | Property | Meaning |
 | --- | --- |
@@ -61,9 +62,12 @@ and keeps three things:
 | `FamilyName` | The name of the family of the package, which names the private folder |
 | `LocalCacheRoot` | The folder of the private data of the package |
 
-The name of the family comes from the API of the package itself, and not from
-the name that the function of the system returns, because the format of that
-name is not a contract.
+The function of the system that returns the name of the package
+(`GetCurrentPackageFullName`) **cannot be used**: measured inside the package,
+it answers with `ERROR_INSUFFICIENT_BUFFER` for a desktop program of full
+trust even when the buffer is large enough, so it does not tell a packaged
+program from an unpacked one. The API of the package throws when the process
+has no identity, and that exception is the answer that the program needs.
 
 ### The automatic start
 
@@ -117,3 +121,23 @@ name is not a contract.
   package does not declare the task: it is covered by a test too.
 - The manifest of the package declares the task with the identifier
   `MediaPilotStartup`, the same one that the code uses.
+- The package was installed in the machine of the developer and the behavior
+  was measured with a probe that runs inside the package
+  (`Invoke-CommandInDesktopPackage`):
+
+| Measurement | Result |
+| --- | --- |
+| `Package.Current.Id.FamilyName` inside the package | `CKRATTOZ.MediaPilot_d1cp7msq74kte` |
+| `GetCurrentPackageFullName` inside the package | `ERROR_INSUFFICIENT_BUFFER`, with a buffer of 512 characters |
+| `StartupTask.GetAsync("MediaPilotStartup")` | The task exists and its state is `Disabled` |
+| `StartupTask.RequestEnableAsync()` | The state becomes `Enabled` |
+| The folder of the data of the program | `%LOCALAPPDATA%\Packages\CKRATTOZ.MediaPilot_d1cp7msq74kte\LocalCache\Local\MediaPilot` |
+| The folder of the data of the installer | Unchanged, with the files of the installer |
+| The setting after the task was enabled and the program started again | `StartWithWindows: true`, the state of the system |
+
+- The log of the packaged program records that the shortcuts were registered
+  and that the media session monitor connected, so the package has the same
+  permissions that the program needs.
+- The private hive of the package exists in
+  `SystemAppData\Helium\User.dat`, which is where the writes of the registry
+  of a packaged program go.
