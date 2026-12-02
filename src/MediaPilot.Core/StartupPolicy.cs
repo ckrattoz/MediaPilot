@@ -32,4 +32,36 @@ public static class StartupPolicy
     {
         return startedByInstaller && !startWithWindows;
     }
+
+    /// <summary>
+    /// Indicates whether the setting of the application has to adopt the state
+    /// of the startup task of the system.
+    /// </summary>
+    /// <remarks>
+    /// A program that runs with a package identity does not own the entry of
+    /// the automatic start: the startup task belongs to the package, and the
+    /// user can turn it on and off in the settings of Windows or in the Task
+    /// Manager at any moment. The setting of the application follows the
+    /// system instead of fighting it.
+    ///
+    /// A program without a package identity keeps the entry of the <c>Run</c>
+    /// key, which it owns, and the setting of the user always wins.
+    /// </remarks>
+    /// <param name="packaged">
+    /// Whether the program runs with a package identity.
+    /// </param>
+    /// <param name="systemEnabled">
+    /// Whether the startup task of the system is enabled.
+    /// </param>
+    /// <param name="startWithWindows">
+    /// Whether the user enabled the automatic start.
+    /// </param>
+    /// <returns>
+    /// <see langword="true"/> when the setting has to be replaced with the
+    /// state of the system.
+    /// </returns>
+    public static bool ShouldAdoptSystemState(bool packaged, bool systemEnabled, bool startWithWindows)
+    {
+        return packaged && systemEnabled != startWithWindows;
+    }
 }

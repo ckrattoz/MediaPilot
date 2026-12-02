@@ -15,6 +15,7 @@ using MediaPilot.Platform.Hotkeys;
 using MediaPilot.Platform.Interop;
 using MediaPilot.Platform.Instance;
 using MediaPilot.Platform.Media;
+using MediaPilot.Platform.Packaging;
 using MediaPilot.Platform.Startup;
 using MediaPilot.Platform.Theme;
 using MediaPilot.Platform.Tray;
@@ -95,6 +96,7 @@ public sealed class CompositionRoot : IDisposable
     /// </summary>
     public void Start()
     {
+        ConfigureDataRoot();
         AppPaths.EnsureCreated();
 
         _loggerFactory = LoggerFactory.Create(builder =>
@@ -121,7 +123,7 @@ public sealed class CompositionRoot : IDisposable
         // The entry of the automatic start is registered by the installer, so
         // that the uninstaller can take it away with the program. The program
         // decides what to do with it when it starts.
-        if (!ApplyStartupRegistration())
+        if (!ApplyStartupRegistration(settingsStore))
         {
             return;
         }
@@ -409,10 +411,10 @@ public sealed class CompositionRoot : IDisposable
     private void ToggleStartup(JsonSettingsStore settingsStore)
     {
         var desired = !_settings.StartWithWindows;
+        var startup = StartupServiceFactory.Create(Environment.ProcessPath ?? string.Empty);
 
         if (desired)
         {
-            var startup = new WindowsStartupService(Environment.ProcessPath ?? string.Empty);
             if (!startup.TrySetEnabled(true))
             {
                 _tray?.ShowNotification(Strings.App_Name, Strings.Startup_FailedMessage);
@@ -421,7 +423,6 @@ public sealed class CompositionRoot : IDisposable
         }
         else
         {
-            var startup = new WindowsStartupService(Environment.ProcessPath ?? string.Empty);
             startup.TrySetEnabled(false);
         }
 
@@ -453,13 +454,19 @@ public sealed class CompositionRoot : IDisposable
     /// the user has not enabled the automatic start, the entry is removed and
     /// the program ends: it does not stay in the notification area on its
     /// own.
+    ///
+    /// A program that runs with a package identity does not own the entry: the
+    /// startup task belongs to the package and the user can turn it on and off
+    /// in the settings of the system at any moment, so the setting follows
+    /// the system instead of fighting it.
     /// </remarks>
+    /// <param name="settingsStore">Store of the settings.</param>
     /// <returns>
     /// <see langword="false"/> when the program has to end without running.
     /// </returns>
-    private bool ApplyStartupRegistration()
+    private bool ApplyStartupRegistration(JsonSettingsStore settingsStore)
     {
-        var startup = new WindowsStartupService(Environment.ProcessPath ?? string.Empty);
+        var startup = StartupServiceFactory.Create(Environment.ProcessPath ?? string.Empty);
         var startedByInstaller = WindowsStartupService.IsInstallerStartup(_startupArguments);
 
         if (StartupPolicy.ShouldDisableAndExit(startedByInstaller, _settings.StartWithWindows))
@@ -469,8 +476,47 @@ public sealed class CompositionRoot : IDisposable
             return false;
         }
 
+        var systemEnabled = startup.IsEnabled;
+
+        if (StartupPolicy.ShouldAdoptSystemState(PackageContext.IsPackaged, systemEnabled, _settings.StartWithWindows))
+        {
+            _settings = new AppSettings
+            {
+                HotkeysEnabled = _settings.HotkeysEnabled,
+                ShowNotifications = _settings.ShowNotifications,
+                StartWithWindows = systemEnabled,
+                Theme = _settings.Theme,
+                OnboardingCompleted = _settings.OnboardingCompleted,
+                Hotkeys = _settings.Hotkeys,
+            };
+
+            settingsStore.Save(_settings);
+            return true;
+        }
+
         startup.TrySetEnabled(_settings.StartWithWindows);
         return true;
+    }
+
+    /// <summary>
+    /// Moves the data of the application to the private folder of the package
+    /// when the program runs with a package identity.
+    /// </summary>
+    /// <remarks>
+    /// Windows keeps the data of a packaged program in a private folder of the
+    /// package and removes it when the package is uninstalled. The program
+    /// uses that folder on purpose: otherwise the data of the package and the
+    /// data of the installer would live in the same place.
+    /// </remarks>
+    private static void ConfigureDataRoot()
+    {
+        var localCache = PackageContext.LocalCacheRoot;
+        if (localCache is null)
+        {
+            return;
+        }
+
+        AppPaths.SetRoot(Path.Combine(localCache, AppPaths.FolderName));
     }
 
     /// <summary>
@@ -508,7 +554,7 @@ public sealed class CompositionRoot : IDisposable
             _settingsWindow = null;
         }
 
-        var viewModel = new SettingsViewModel(settingsStore, _hotkeys, new WindowsStartupService(Environment.ProcessPath ?? string.Empty));
+        var viewModel = new SettingsViewModel(settingsStore, _hotkeys, StartupServiceFactory.Create(Environment.ProcessPath ?? string.Empty));
 
         // The settings that the application uses while it is running are
         // updated as soon as the user saves them.

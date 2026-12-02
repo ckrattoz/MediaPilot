@@ -35,4 +35,30 @@ public class StartupPolicyTests
     {
         Assert.False(StartupPolicy.ShouldDisableAndExit(startedByInstaller: false, startWithWindows: true));
     }
+
+    [Fact]
+    public void ShouldAdoptSystemState_IsTrueWhenThePackageIsEnabledAndTheSettingIsOff()
+    {
+        Assert.True(StartupPolicy.ShouldAdoptSystemState(packaged: true, systemEnabled: true, startWithWindows: false));
+    }
+
+    [Fact]
+    public void ShouldAdoptSystemState_IsTrueWhenThePackageIsDisabledAndTheSettingIsOn()
+    {
+        Assert.True(StartupPolicy.ShouldAdoptSystemState(packaged: true, systemEnabled: false, startWithWindows: true));
+    }
+
+    [Fact]
+    public void ShouldAdoptSystemState_IsFalseWhenThePackageAndTheSettingAgree()
+    {
+        Assert.False(StartupPolicy.ShouldAdoptSystemState(packaged: true, systemEnabled: true, startWithWindows: true));
+        Assert.False(StartupPolicy.ShouldAdoptSystemState(packaged: true, systemEnabled: false, startWithWindows: false));
+    }
+
+    [Fact]
+    public void ShouldAdoptSystemState_IsFalseWithoutAPackageIdentity()
+    {
+        Assert.False(StartupPolicy.ShouldAdoptSystemState(packaged: false, systemEnabled: true, startWithWindows: false));
+        Assert.False(StartupPolicy.ShouldAdoptSystemState(packaged: false, systemEnabled: false, startWithWindows: true));
+    }
 }

@@ -110,9 +110,27 @@ public sealed partial class SettingsViewModel : ObservableObject
                 .Select(h => new HotkeyBinding(h.Gesture!.Value, h.Command))],
         };
 
+        if (!_startupService.TrySetEnabled(settings.StartWithWindows))
+        {
+            // The system did not accept the change: the user may have turned
+            // the startup task of the package off in the Task Manager, and the
+            // program cannot undo that decision. The switch returns to the
+            // state that is really active.
+            StartWithWindows = _startupService.IsEnabled;
+
+            settings = new AppSettings
+            {
+                HotkeysEnabled = settings.HotkeysEnabled,
+                ShowNotifications = settings.ShowNotifications,
+                StartWithWindows = StartWithWindows,
+                Theme = settings.Theme,
+                OnboardingCompleted = settings.OnboardingCompleted,
+                Hotkeys = settings.Hotkeys,
+            };
+        }
+
         _settingsStore.Save(settings);
 
-        _startupService.TrySetEnabled(settings.StartWithWindows);
         ReapplyHotkeys(settings);
 
         Saved?.Invoke(this, EventArgs.Empty);
