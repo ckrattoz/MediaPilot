@@ -3,6 +3,8 @@
 Everything that is written in Partner Center, in American English. The texts
 that have to be copied are marked as **ready to copy**.
 
+The texts of this listing were approved by the author on December 2, 2026.
+
 ## Identity
 
 | Field | Value |

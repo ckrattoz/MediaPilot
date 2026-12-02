@@ -3,6 +3,9 @@
 Todo lo que se escribe en Partner Center, en español de México. Los textos
 que hay que copiar están marcados como **para copiar**.
 
+Los textos de esta ficha fueron aprobados por el autor el 2 de diciembre de
+2026.
+
 ## Identidad
 
 | Campo | Valor |
