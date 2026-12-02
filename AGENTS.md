@@ -298,6 +298,11 @@ use it too, otherwise the restore fails with NU1201.
   that the page publishes has to be updated with every release, because the
   installer is built again and its bytes change. See
   [the guide of the public site](docs/development/public-site.md).
+- **The workflow publishes the site with `actions/upload-pages-artifact@v5`.**
+  The version 3 used the old API of the artifacts and it stopped working: the
+  step reported a success and the deployment failed with `No artifacts named
+  "github-pages" were found for this workflow run`. The upload has to be the
+  version 4 or later of that API.
 - **The palette of the page knows two themes, never three.** The visitor picks
   between `auto`, `light` and `dark`, and `data-theme` carries the theme that is
   on screen while `data-theme-choice` carries the choice. `auto` is resolved
