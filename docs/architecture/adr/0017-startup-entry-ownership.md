@@ -6,6 +6,9 @@
   removes it.
 - **Resolves:** The defect found in
   [ADR 0016](0016-per-user-installation.md) about the entry of the start-up.
+- **Extends:** [ADR 0020](0020-msix-package-and-the-package-identity.md), which
+  decides what the program does when it runs with a package identity instead of
+  being installed with the installer.
 
 ## Context
 

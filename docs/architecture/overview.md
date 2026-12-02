@@ -262,3 +262,4 @@ Every choice with discarded alternatives has its ADR:
 | [0017](adr/0017-startup-entry-ownership.md) | The installer registers the program in the Run key of the user |
 | [0018](adr/0018-the-identity-of-the-product.md) | The identity of the product is one vector master, kept in code |
 | [0019](adr/0019-one-instance-and-the-first-run-notice.md) | One instance per session and the notice of the first run |
+| [0020](adr/0020-msix-package-and-the-package-identity.md) | The MSIX package and the identity of the program |

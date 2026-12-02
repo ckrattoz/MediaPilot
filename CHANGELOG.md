@@ -7,6 +7,18 @@ the project adheres to [Semantic Versioning](https://semver.org/lang/en/).
 
 ## [Unreleased]
 
+### Added
+
+- **The package for the Microsoft Store.** MediaPilot is packaged as an MSIX:
+  the manifest, the assets of the package and the script that builds it live in
+  the repository, and the Microsoft Store signs the package after the
+  certification. The program behaves as a packaged program should: the
+  automatic start uses the startup task of the package, which the user can see
+  and turn off in the Task Manager, and the data of the program lives in the
+  private folder of the package, which Windows removes with it.
+- **The privacy policy of the product.** It is published in the public site, in
+  Spanish and in English, and the page of the download links to it.
+
 ### Changed
 
 - **The theme of the public page follows the system.** The switch of the
