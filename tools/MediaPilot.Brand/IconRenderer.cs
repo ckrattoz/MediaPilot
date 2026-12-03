@@ -58,6 +58,43 @@ internal static class IconRenderer
     /// <returns>The rendered icon, frozen and ready to be encoded.</returns>
     public static BitmapSource Render(BrandPalette palette, int size, BrandShape shape, bool drawTile)
     {
+        var drawing = CreateDrawing(palette, shape, drawTile);
+
+        var scale = size / BrandGeometry.CanvasSize;
+
+        var visual = new DrawingVisual();
+        using (var context = visual.RenderOpen())
+        {
+            context.PushTransform(new ScaleTransform(scale, scale));
+            context.DrawDrawing(drawing);
+            context.Pop();
+        }
+
+        var target = new RenderTargetBitmap(size, size, 96, 96, PixelFormats.Pbgra32);
+        target.Render(visual);
+        target.Freeze();
+
+        return target;
+    }
+
+    /// <summary>
+    /// Builds the drawing of the mark, so that it can be drawn at any size.
+    /// </summary>
+    /// <remarks>
+    /// The raster is not always the right answer: the artwork of the Store is
+    /// composed at a size that is not one of the sizes of the icon, and a
+    /// drawing keeps the mark vector, so the rasterizer paints it at the
+    /// resolution of the canvas.
+    /// </remarks>
+    /// <param name="palette">The color scheme of the mark.</param>
+    /// <param name="shape">The measurements of the mark.</param>
+    /// <param name="drawTile">
+    /// <see langword="true"/> to draw the rounded square of the tile,
+    /// <see langword="false"/> to draw only the wave.
+    /// </param>
+    /// <returns>The drawing of the mark, in the design space of the geometry.</returns>
+    public static Drawing CreateDrawing(BrandPalette palette, BrandShape shape, bool drawTile)
+    {
         var drawing = new DrawingGroup();
 
         if (drawTile)
@@ -78,21 +115,7 @@ internal static class IconRenderer
             null,
             BrandGeometry.BuildTriangle(shape)));
 
-        var scale = size / BrandGeometry.CanvasSize;
-
-        var visual = new DrawingVisual();
-        using (var context = visual.RenderOpen())
-        {
-            context.PushTransform(new ScaleTransform(scale, scale));
-            context.DrawDrawing(drawing);
-            context.Pop();
-        }
-
-        var target = new RenderTargetBitmap(size, size, 96, 96, PixelFormats.Pbgra32);
-        target.Render(visual);
-        target.Freeze();
-
-        return target;
+        return drawing;
     }
 
     /// <summary>

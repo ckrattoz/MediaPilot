@@ -185,6 +185,41 @@ internal static class Program
         var icon = IconRenderer.Render(BrandPalette.Active, 512);
         File.WriteAllBytes(Path.Combine(listingAssets, "icon-512.png"), IconRenderer.EncodePng(icon));
 
+        // The icon of the application that the listing shows. The Store takes
+        // this one over the icon of the package, so it is uploaded again. It
+        // carries no text: the Store writes the name of the application next
+        // to it.
+        foreach (var size in new[] { 300, 150, 71 })
+        {
+            var listingIcon = IconRenderer.Render(BrandPalette.Active, size);
+            File.WriteAllBytes(Path.Combine(listingAssets, $"icon-{size}.png"), IconRenderer.EncodePng(listingIcon));
+        }
+
+        // The artwork of the listing: the poster and the box. The Store writes
+        // its own text over the bottom third of them, so they are composed
+        // with the content in the two thirds above.
+        var posters = new (string Name, int Width, int Height)[]
+        {
+            ("poster-720x1080.png", 720, 1080),
+            ("poster-1440x2160.png", 1440, 2160),
+        };
+
+        foreach (var poster in posters)
+        {
+            File.WriteAllBytes(Path.Combine(listingAssets, poster.Name), StoreArtwork.BuildPoster(poster.Width, poster.Height));
+        }
+
+        var boxes = new (string Name, int Width, int Height)[]
+        {
+            ("box-1080x1080.png", 1080, 1080),
+            ("box-2160x2160.png", 2160, 2160),
+        };
+
+        foreach (var box in boxes)
+        {
+            File.WriteAllBytes(Path.Combine(listingAssets, box.Name), StoreArtwork.BuildBox(box.Width, box.Height));
+        }
+
         Console.WriteLine($"Package assets: {packageAssets}");
         Console.WriteLine($"Listing assets: {listingAssets}");
     }
