@@ -99,11 +99,24 @@ Justification of the restricted capability `runFullTrust`:
 | Resource | File | Size |
 | --- | --- | --- |
 | Listing icon | `store/listing/icon-512.png` | 512 × 512 |
-| Screenshots | `store/listing/screenshots/` | 1280 × 720 |
+| App icon (no text) | `store/listing/icon-300.png` | 300 × 300 |
+| App icon, small | `store/listing/icon-150.png` | 150 × 150 |
+| App icon, tiny | `store/listing/icon-71.png` | 71 × 71 |
+| Poster art 9:16 | `store/listing/poster-1440x2160.png` | 1440 × 2160 |
+| Poster art 9:16, small | `store/listing/poster-720x1080.png` | 720 × 1080 |
+| Box art 1:1 | `store/listing/box-2160x2160.png` | 2160 × 2160 |
+| Box art 1:1, small | `store/listing/box-1080x1080.png` | 1080 × 1080 |
+| Screenshots | `store/listing/screenshot-0*.png` | 1280 × 720 |
+
+The poster and the box keep their content in the upper two thirds: the Store
+writes its own text over the bottom third of them. The app icon carries no
+text at all.
 
 ## What is missing before the submission
 
-1. The exact publisher value that Partner Center shows.
-2. The screenshots at the size the listing asks for.
-3. The two listings are submitted separately: this one with these texts and the
+1. Upload the package `MediaPilot-0.6.3-win-x64.msix`, **unsigned**.
+2. Upload the graphics of the table above.
+3. Declare the reason of `runFullTrust` (it is above, in the text of the
+   listing).
+4. The two listings are submitted separately: this one with these texts and the
    `es-MX` one with the texts of `listing.es-MX.md`.

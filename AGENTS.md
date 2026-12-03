@@ -244,7 +244,9 @@ use it too, otherwise the restore fails with NU1201.
   and the PNG and the ICO that the product uses are committed. After changing
   the master, regenerate the files with the `assets` command of the tool and
   commit the result: a change of the master without its files leaves the
-  product showing the old mark.
+  product showing the old mark. The `store` command writes the logos of the
+  package and the images of the listing of the Microsoft Store, and it follows
+  the same rule.
 - **A window shows the 32 pixel PNG, not the ICO.** WPF builds the icon of a
   window from the first frame of the ICO, and the first frame is the
   smallest one, so the icon of the title bar ends up being a 16 pixel image

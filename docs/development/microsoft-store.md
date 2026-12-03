@@ -104,15 +104,15 @@ file is what the command trusts.
 
 ## The assets of the package
 
-The logos of the package and the icon of the listing come from the master of
-the mark, which is code:
+The logos of the package, the icon of the listing and the artwork of the
+listing come from the master of the mark, which is code:
 
 ```powershell
 dotnet run --project tools/MediaPilot.Brand/MediaPilot.Brand.csproj -c Release -- store <repository>
 ```
 
 The command writes the logos of the package under `packaging/Assets/` and the
-icon of the listing under `store/listing/`. The files are versioned, like the
+images of the listing under `store/listing/`. The files are versioned, like the
 other files that the master of the mark writes.
 
 ## What MSIX changes in the program
@@ -179,6 +179,13 @@ The images of the listing are in the same folder:
 | File | What it shows | Size |
 | --- | --- | --- |
 | `icon-512.png` | The icon of the listing | 512x512 |
+| `icon-300.png` | The icon of the application, without text | 300x300 |
+| `icon-150.png` | The same icon, for the small places of the Store | 150x150 |
+| `icon-71.png` | The same icon, for the places of the shell | 71x71 |
+| `poster-720x1080.png` | The poster art of the listing | 720x1080 |
+| `poster-1440x2160.png` | The same poster, at the large size | 1440x2160 |
+| `box-1080x1080.png` | The box art of the listing | 1080x1080 |
+| `box-2160x2160.png` | The same box, at the large size | 2160x2160 |
 | `screenshot-01-settings-light.png` | The settings window and the notice of the volume | 1280x720 |
 | `screenshot-02-settings-dark.png` | The same, with the dark theme | 1280x720 |
 | `screenshot-03-about-light.png` | The about window and the notice of the first run | 1280x720 |
@@ -192,6 +199,28 @@ that the application renders. The renders come from the harness of the
 captures, which draws the windows of the product off screen, and the
 composition is a page of HTML that Chrome photographs at the size that the
 Store asks for.
+
+### The artwork of the listing
+
+The poster and the box are the artwork that the Store shows when it needs a
+picture of the application that is not a screenshot of it. They are composed
+over the mark of the product, with the name of the product under it, and they
+are the only images of the listing that carry text.
+
+**The Store writes its own text over the bottom third of the poster and of
+the box, and it may apply a gradient there**, so nothing is drawn in that
+band: the mark, the name and the line of the brand live in the two thirds
+above. The rule comes from the documentation of the Store and it is the reason
+why the artwork has its content in the upper part and an empty field below.
+
+The icon of the application carries **no text at all**. The Store writes the
+name of the application next to it, and the icon of the listing is used as it
+is.
+
+The name of the product is in two colors: the first part in the color of the
+text and the second one in the orange of the brand, which is the color of the
+bars of the mark. The face is the one of the interface of the product, so the
+name of the application and the name in the window look the same.
 
 The privacy policy is part of the public site, in the two languages:
 

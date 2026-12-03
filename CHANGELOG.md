@@ -18,6 +18,13 @@ the project adheres to [Semantic Versioning](https://semver.org/lang/en/).
   private folder of the package, which Windows removes with it.
 - **The privacy policy of the product.** It is published in the public site, in
   Spanish and in English, and the page of the download links to it.
+- **The artwork of the listing of the Microsoft Store.** The poster art, the box
+  art and the icon of the application are composed from the master of the mark,
+  like every other image of the product, and they are ready to be uploaded to
+  the portal. The Store writes its own text over the bottom third of the poster
+  and of the box, so they keep the mark, the name of the product and the line
+  of the brand in the two thirds above. The icon of the application carries no
+  text at all.
 
 ### Changed
 

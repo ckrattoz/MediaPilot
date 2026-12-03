@@ -100,11 +100,23 @@ Justificación de la capacidad restringida `runFullTrust`:
 | Recurso | Archivo | Tamaño |
 | --- | --- | --- |
 | Icono de la ficha | `store/listing/icon-512.png` | 512 × 512 |
-| Capturas | `store/listing/screenshots/` | 1280 × 720 |
+| Icono de la aplicación (sin texto) | `store/listing/icon-300.png` | 300 × 300 |
+| Icono de la aplicación, pequeño | `store/listing/icon-150.png` | 150 × 150 |
+| Icono de la aplicación, diminuto | `store/listing/icon-71.png` | 71 × 71 |
+| Arte de póster 9:16 | `store/listing/poster-1440x2160.png` | 1440 × 2160 |
+| Arte de póster 9:16, pequeño | `store/listing/poster-720x1080.png` | 720 × 1080 |
+| Arte de caja 1:1 | `store/listing/box-2160x2160.png` | 2160 × 2160 |
+| Arte de caja 1:1, pequeño | `store/listing/box-1080x1080.png` | 1080 × 1080 |
+| Capturas | `store/listing/screenshot-0*.png` | 1280 × 720 |
+
+El póster y la caja guardan su contenido en los dos tercios superiores: la
+Store escribe su propio texto sobre el tercio inferior. El icono de la
+aplicación no lleva ningún texto.
 
 ## Lo que falta antes de enviar
 
-1. El valor exacto del publicador que muestra Partner Center.
-2. Las capturas al tamaño que pide la ficha.
-3. Las dos fichas se envían por separado: la de `es-MX` con estos textos y la
+1. Subir el paquete `MediaPilot-0.6.3-win-x64.msix`, **sin firmar**.
+2. Subir los recursos gráficos de la tabla de arriba.
+3. Declarar el motivo de `runFullTrust` (está arriba, en el texto de la ficha).
+4. Las dos fichas se envían por separado: la de `es-MX` con estos textos y la
    de `en-US` con los de `listing.en-US.md`.
