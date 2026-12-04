@@ -58,7 +58,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-results
-          path: ${{ env.RUNNER_TEMP }}\*\TestResults\**
+          # The paths are relative to the workspace, where the test runner
+          # writes them. A pattern that reaches the root of the drive makes the
+          # action walk the whole disk of the runner and fail on a file that
+          # cannot be read.
+          path: tests/**/TestResults/*.trx
           if-no-files-found: ignore
 
       - name: Upload the coverage report
@@ -66,7 +70,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: code-coverage
-          path: ${{ env.RUNNER_TEMP }}\*\coverage*.json
+          path: tests/**/coverage.cobertura.xml
           if-no-files-found: ignore
 
   publish:
