@@ -49,6 +49,13 @@ and the installer as the second one.
   second, with its hash and the notice of SmartScreen that belongs to it alone.
   The paths of the settings and of the logs are the ones of the package, and
   the policy of privacy describes both installations.
+- **The listing of the Microsoft Store explains the updates.** The text of the
+  listing says that the program never looks for updates and never opens a
+  network connection, and that the Store may deliver a new version of the
+  package on its own, the way it does with any Store app. The notes of the
+  version 0.7.0 tell what the update fixes: the program asks the package
+  itself for its identity, so the automatic start uses the startup task of the
+  package and the data lives in the private folder of the package.
 
 ## [0.6.3] - 2026-11-28
 

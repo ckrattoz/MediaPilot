@@ -3,7 +3,8 @@
 Everything that is written in Partner Center, in American English. The texts
 that have to be copied are marked as **ready to copy**.
 
-The texts of this listing were approved by the author on December 2, 2026.
+The texts of this listing were revised and approved by the author on December 4,
+2026, for the version 0.7.0.
 
 ## Identity
 
@@ -57,7 +58,10 @@ The texts of this listing were approved by the author on December 2, 2026.
 >   the repository for you to check.
 > - It installs nothing else and changes nothing in the system except the
 >   shortcut that you configure.
-> - It does not update itself.
+> - It does not update itself. The program never looks for updates and never
+>   downloads anything: it opens no network connection. If you install it from
+>   the Microsoft Store, the Store may deliver a new version of the package on
+>   its own, the way it does with any Store app.
 >
 > **Native, for real**
 >
@@ -74,8 +78,13 @@ The texts of this listing were approved by the author on December 2, 2026.
 
 ### What's new in this version
 
-> First version in the Microsoft Store. Global playback, track skipping and
-> volume shortcuts, with a light and a dark theme and without telemetry.
+> Automatic start fixed. This version asks the package itself for the identity,
+> so the automatic start uses the startup task of the package, which you can see
+> and turn off in the Task Manager of Windows, instead of a registry entry that
+> Windows never runs inside a package. The settings and the logs are saved now
+> in the private folder of the package, which Windows removes when you
+> uninstall it. And when you turn the startup task off from the system, the
+> switch of the settings window goes back to the state that is really active.
 
 ## App content
 
@@ -114,8 +123,12 @@ text at all.
 
 ## What is missing before the submission
 
-1. Upload the package `MediaPilot-0.6.3-win-x64.msix`, **unsigned**.
-2. Upload the graphics of the table above.
+1. Upload the package `artifacts/packages/MediaPilot-0.7.0-win-x64.msix`,
+   **unsigned**. It is an update of the Store: the version of the package
+   (`0.7.0.0`) is greater than the published one (`0.6.3.0`).
+2. Upload the graphics of the table above. The two captures of the "About"
+   window are the only ones that change, because they show the version 0.7.0.
+   The poster, the box and the icons carry no version and do not change.
 3. Declare the reason of `runFullTrust` (it is above, in the text of the
    listing).
 4. The two listings are submitted separately: this one with these texts and the

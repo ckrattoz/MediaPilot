@@ -3,8 +3,8 @@
 Todo lo que se escribe en Partner Center, en español de México. Los textos
 que hay que copiar están marcados como **para copiar**.
 
-Los textos de esta ficha fueron aprobados por el autor el 2 de diciembre de
-2026.
+Los textos de esta ficha fueron revisados y aprobados por el autor el 4 de
+diciembre de 2026, para la versión 0.7.0.
 
 ## Identidad
 
@@ -59,7 +59,10 @@ Los textos de esta ficha fueron aprobados por el autor el 2 de diciembre de
 >   que lo compruebes.
 > - No instala nada más ni cambia nada del sistema que no sea el atajo que tú
 >   configuras.
-> - No se actualiza solo.
+> - No se actualiza solo. El programa no busca actualizaciones ni descarga
+>   nada: no abre ninguna conexión de red. Si lo instalas desde la Microsoft
+>   Store, la Store puede entregar por su cuenta una versión nueva del
+>   paquete, como hace con cualquier aplicación de la Store.
 >
 > **Nativo de verdad**
 >
@@ -75,8 +78,13 @@ Los textos de esta ficha fueron aprobados por el autor el 2 de diciembre de
 
 ### Novedades de esta versión
 
-> Primera versión en la Microsoft Store. Atajos globales de reproducción, salto
-> de pista y volumen, con tema claro y oscuro y sin telemetría.
+> Arranque automático corregido. Esta versión le pregunta la identidad al propio
+> paquete, así que el arranque automático usa la tarea de inicio del paquete, que
+> puedes ver y apagar en el Administrador de tareas de Windows, en lugar de una
+> entrada del registro que Windows nunca ejecuta dentro de un paquete. Los ajustes
+> y los registros se guardan ahora en la carpeta privada del paquete, que Windows
+> borra cuando lo desinstalas. Y si apagas la tarea de inicio desde el sistema, el
+> interruptor de la ventana de ajustes vuelve a mostrar el estado real.
 
 ## Contenido de la aplicación
 
@@ -115,8 +123,12 @@ aplicación no lleva ningún texto.
 
 ## Lo que falta antes de enviar
 
-1. Subir el paquete `MediaPilot-0.6.3-win-x64.msix`, **sin firmar**.
-2. Subir los recursos gráficos de la tabla de arriba.
+1. Subir el paquete `artifacts/packages/MediaPilot-0.7.0-win-x64.msix`, **sin
+   firmar**. Es una actualización de la Store: la versión del paquete (`0.7.0.0`)
+   es mayor que la publicada (`0.6.3.0`).
+2. Subir los recursos gráficos de la tabla de arriba. Las dos capturas de la
+   ventana "Acerca de" son las únicas que cambian, porque muestran la versión
+   0.7.0. El póster, la caja y los iconos no llevan versión y no cambian.
 3. Declarar el motivo de `runFullTrust` (está arriba, en el texto de la ficha).
 4. Las dos fichas se envían por separado: la de `es-MX` con estos textos y la
    de `en-US` con los de `listing.en-US.md`.
