@@ -105,7 +105,7 @@ public class WindowsVolumeControllerTests
         Assert.Equal(50, Percent(second.Level));
     }
 
-    [Fact]
+    [RequiresOutputDeviceFact]
     public void TheControllerReadsTheOutputDeviceOfTheSystem()
     {
         using var controller = new WindowsVolumeController();
