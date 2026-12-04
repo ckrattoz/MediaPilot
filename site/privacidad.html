@@ -98,10 +98,19 @@
     <div class="card">
       <h2>Qué guarda en tu equipo</h2>
       <ul>
-        <li><code>%LOCALAPPDATA%\MediaPilot\settings.json</code>: tus preferencias, los atajos, el tema, las notificaciones y el arranque con Windows.</li>
-        <li><code>%LOCALAPPDATA%\MediaPilot\logs\</code>: los registros de diagnóstico, que sólo se escriben si los activas.</li>
-        <li>Una entrada en la clave <code>Run</code> de tu usuario, y sólo si enciendes el arranque con Windows.</li>
+        <li>Tus preferencias, los atajos, el tema, las notificaciones y el arranque con Windows, en un fichero <code>settings.json</code>.</li>
+        <li>Los registros de diagnóstico, que sólo se escriben si los activas, en una carpeta <code>logs\</code>.</li>
+        <li>Una entrada de arranque con Windows, y sólo si enciendes el arranque automático.</li>
       </ul>
+      <p>
+        Con la Microsoft Store, esos ficheros viven en la carpeta privada del
+        paquete,
+        <code>%LOCALAPPDATA%\Packages\CKRATTOZ.MediaPilot_d1cp7msq74kte\LocalCache\Local\MediaPilot</code>,
+        y el arranque es una tarea del sistema, que puedes ver y apagar en el
+        Administrador de tareas. Con el instalador <code>.msi</code> viven en
+        <code>%LOCALAPPDATA%\MediaPilot</code>, y el arranque es una entrada en
+        la clave <code>Run</code> de tu usuario.
+      </p>
       <p>Nada de esto se envía a ningún sitio, y desinstalar el programa se lleva los ajustes y los registros contigo.</p>
     </div>
 
@@ -111,6 +120,12 @@
         El programa no abre ninguna conexión de red. No hay telemetría, no hay
         analítica, no hay publicidad, no hay actualizaciones automáticas y no
         hay descarga de nada.
+      </p>
+      <p>
+        La Microsoft Store puede entregar por su cuenta una versión nueva del
+        paquete, como hace con cualquier aplicación de la Store. El programa no
+        la pide, no la descarga y ni se entera: sigue sin abrir ninguna
+        conexión.
       </p>
       <p>
         No es una promesa: el código del producto no contiene ninguna llamada a

@@ -206,6 +206,8 @@ code {
   border: 1px solid var(--line-soft);
   border-radius: 6px;
   padding: 1px 6px;
+  /* The path of the package of the Store is long, and it has to break. */
+  overflow-wrap: anywhere;
 }
 
 .card {

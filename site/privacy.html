@@ -98,10 +98,19 @@
     <div class="card">
       <h2>What it stores on your computer</h2>
       <ul>
-        <li><code>%LOCALAPPDATA%\MediaPilot\settings.json</code>: your preferences, the hotkeys, the theme, the notifications and the start with Windows setting.</li>
-        <li><code>%LOCALAPPDATA%\MediaPilot\logs\</code>: the diagnostic logs, and they are only written if you turn them on.</li>
-        <li>An entry in the <code>Run</code> key of your user, and only if you turn on the automatic start.</li>
+        <li>Your preferences, the hotkeys, the theme, the notifications and the start with Windows setting, in a <code>settings.json</code> file.</li>
+        <li>The diagnostic logs, and they are only written if you turn them on, in a <code>logs\</code> folder.</li>
+        <li>An entry to start with Windows, and only if you turn on the automatic start.</li>
       </ul>
+      <p>
+        With the Microsoft Store, those files live in the private folder of the
+        package,
+        <code>%LOCALAPPDATA%\Packages\CKRATTOZ.MediaPilot_d1cp7msq74kte\LocalCache\Local\MediaPilot</code>,
+        and the start with Windows is a task of the system, that you can see and
+        turn off in the Task Manager. With the <code>.msi</code> installer they
+        live in <code>%LOCALAPPDATA%\MediaPilot</code>, and the start with
+        Windows is an entry in the <code>Run</code> key of your user.
+      </p>
       <p>None of it is sent anywhere, and uninstalling the app takes the settings and the logs with it.</p>
     </div>
 
@@ -111,6 +120,12 @@
         The app opens no network connection. There is no telemetry, no
         analytics, no advertising, no automatic update and nothing is
         downloaded.
+      </p>
+      <p>
+        The Microsoft Store may deliver a new version of the package on its own,
+        the way it does with any Store app. The program does not ask for it,
+        does not download it and does not know about it: it still opens no
+        connection.
       </p>
       <p>
         That is not a promise: the code of the product contains no call to the
