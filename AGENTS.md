@@ -31,8 +31,8 @@ The repository builds with `TreatWarningsAsErrors` and the .NET analyzers in
 `Recommended` mode. **A warning is an error.** Never silence a warning to make
 the build pass without understanding it.
 
-The tests are 72 in total: 33 in `MediaPilot.Core.Tests` (no Windows needed)
-and 39 in `MediaPilot.Platform.Tests` (they touch the real platform APIs).
+The tests are 84 in total: 40 in `MediaPilot.Core.Tests` (no Windows needed)
+and 44 in `MediaPilot.Platform.Tests` (they touch the real platform APIs).
 
 ## Language rules
 
@@ -298,11 +298,14 @@ use it too, otherwise the restore fails with NU1201.
 - **The public page lives in `site/` and it is published by the workflow
   `pages.yml`.** The folder **is** the site: there is no build step, and the
   REST API of GitHub does not accept a folder other than the root or `/docs`,
-  so the publication goes through GitHub Actions. The download button points to
+  so the publication goes through GitHub Actions. The page offers two ways to
+  install the product: the Microsoft Store, whose address is fixed by the
+  identifier `9N4DHJ3DF859`, and the installer, whose button points to
   `releases/latest/download/MediaPilot-x64.msi`, so the asset of the latest
-  release has to keep that name, without the version inside, and the SHA-256
-  that the page publishes has to be updated with every release, because the
-  installer is built again and its bytes change. See
+  release has to keep that name, without the version inside. The SHA-256 that
+  the page publishes is the one of the installer and has to be updated with
+  every release, because the installer is built again and its bytes change.
+  See
   [the guide of the public site](docs/development/public-site.md).
 - **The workflow publishes the site with `actions/upload-pages-artifact@v5`.**
   The version 3 used the old API of the artifacts and it stopped working: the

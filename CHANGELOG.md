@@ -18,6 +18,12 @@ the project adheres to [Semantic Versioning](https://semver.org/lang/en/).
   private folder of the package, which Windows removes with it.
 - **The privacy policy of the product.** It is published in the public site, in
   Spanish and in English, and the page of the download links to it.
+- **MediaPilot is published in the Microsoft Store.** The listing is at
+  `https://apps.microsoft.com/detail/9N4DHJ3DF859`, in Spanish of Mexico and in
+  American English, and the package arrives signed by Microsoft: the visitor
+  never sees the warning of an unknown publisher and the updates arrive by
+  themselves. The public page offers the Store as the first way to install the
+  product, and the installer as the second one.
 - **The artwork of the listing of the Microsoft Store.** The poster art, the box
   art and the icon of the application are composed from the master of the mark,
   like every other image of the product, and they are ready to be uploaded to

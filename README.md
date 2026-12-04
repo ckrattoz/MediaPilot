@@ -13,10 +13,12 @@ hotkey registration.
 
 > **Project status:** under active development. The hotkeys, the volume
 > control, the notifications, the track information and the installer are
-> implemented, and the installer is published from the
+> implemented, and the application is published in the
+> [Microsoft Store](https://apps.microsoft.com/detail/9N4DHJ3DF859) and from the
 > [public page](https://ckrattoz.github.io/MediaPilot/).
 
-> **Download:** [the public page](https://ckrattoz.github.io/MediaPilot/) ·
+> **Download:** [the Microsoft Store](https://apps.microsoft.com/detail/9N4DHJ3DF859) ·
+> [the public page](https://ckrattoz.github.io/MediaPilot/) ·
 > [the latest installer](https://github.com/ckrattoz/MediaPilot/releases/latest/download/MediaPilot-x64.msi) ·
 > [the source code](https://github.com/ckrattoz/MediaPilot)
 

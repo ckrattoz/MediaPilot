@@ -243,3 +243,27 @@ package.
 The certification takes up to three business days. The declaration of the
 `runFullTrust` capability needs a reason, and the reason is written in the
 two listings.
+
+## The publication
+
+MediaPilot is published in the Microsoft Store since the 4th of December of
+2026. The identifier of the product is `9N4DHJ3DF859` and the listing is at:
+
+| Listing | Address |
+| --- | --- |
+| Spanish of Mexico | `https://apps.microsoft.com/detail/9N4DHJ3DF859?hl=es-MX&gl=MX` |
+| American English | `https://apps.microsoft.com/detail/9N4DHJ3DF859?hl=en-US&gl=US` |
+
+The identifier never changes: every version of the package arrives under the
+same listing, and the Store delivers it to the machines that have it
+installed.
+
+The listing links back to the public site of the project, and the public site
+offers the Store as the first way to install the product and the installer as
+the second one.
+
+A new version does not need a new listing: the texts and the images stay, and
+only the package is uploaded again. The version of the package is the one of
+the `VersionPrefix` property, and **it has to be higher than the version that
+the Store already has**, because the Store rejects a package that does not
+move forward.

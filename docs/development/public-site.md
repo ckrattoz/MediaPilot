@@ -94,12 +94,22 @@ while the light one is the shade of the light theme.
 
 ## The download contract
 
-The button of the page points to an address that does not change between
-releases:
+The page offers two ways to install the product, and each one has its own
+address that does not change between releases.
+
+The Store is the first one:
+
+    https://apps.microsoft.com/detail/9N4DHJ3DF859
+
+The identifier of the product in the Store is `9N4DHJ3DF859`, and the
+address of the listing is the same for every version: the Store delivers the
+new packages under the same listing.
+
+The installer is the second one:
 
     https://github.com/ckrattoz/MediaPilot/releases/latest/download/MediaPilot-x64.msi
 
-Two rules keep it alive:
+Two rules keep that one alive:
 
 1. The asset of the latest release is named **`MediaPilot-x64.msi`**, without
    the version inside. The address of `releases/latest/download/` resolves the
@@ -120,8 +130,12 @@ Get-FileHash artifacts\packages\MediaPilot-x64.msi -Algorithm SHA256
 ```
 
 The value belongs in two places of `site/index.html`: the text of the `code`
-element and the attribute `data-copy` of the button, both inside the section
-**Descarga verificada**.
+element and the attribute `data-copy` of the button, both inside the panel
+**SHA-256 del instalador**.
+
+The hash is about the installer and not about the package of the Store: the
+package of the Store is signed by Microsoft, and its integrity is the work of
+the signature.
 
 ## What a release has to carry
 
@@ -179,3 +193,8 @@ remove the banner of SmartScreen on the first execution: that one depends on
 the reputation of the certificate, and it can take weeks to build up. The
 notice of the page has to go with the signature, and the signature is not a
 promise that the warning disappears for every visitor.
+
+The notice of the page is about the installer and only about the installer.
+The version of the Store comes signed by Microsoft, and the page says so in
+the panel of the Store, so that the warning of the installer is not read as a
+warning of the product.
