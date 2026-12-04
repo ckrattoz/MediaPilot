@@ -7,6 +7,12 @@ the project adheres to [Semantic Versioning](https://semver.org/lang/en/).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-04
+
+MediaPilot is published in the Microsoft Store, in Spanish of Mexico and in American
+English, and the public page offers the Store as the first way to install the product
+and the installer as the second one.
+
 ### Added
 
 - **The package for the Microsoft Store.** MediaPilot is packaged as an MSIX:
@@ -38,6 +44,11 @@ the project adheres to [Semantic Versioning](https://semver.org/lang/en/).
   navigation offers three choices now: follow the theme of the system, light
   and dark. The system is the default one, and the page keeps following it
   while it is open, unless the visitor picks a theme by hand.
+- **The public page explains the two channels.** The Store comes first, with
+  the signature of Microsoft and the updates by itself, and the installer comes
+  second, with its hash and the notice of SmartScreen that belongs to it alone.
+  The paths of the settings and of the logs are the ones of the package, and
+  the policy of privacy describes both installations.
 
 ## [0.6.3] - 2026-11-28
 
